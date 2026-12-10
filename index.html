@@ -1552,10 +1552,9 @@ body.en-home .homeback{display:inline-flex;align-items:center;gap:7px}
 #tObs .dias-in{margin-top:5px;font-size:12px;color:#7a6f74}
 #tObs thead th{white-space:normal;line-height:1.25}
 @container (max-width:1250px){
-  #tObs col:nth-child(5),#tObs col:nth-child(10),
-  #tObs thead th:nth-child(5),#tObs thead th:nth-child(10),
-  #tObs tbody td:nth-child(5),#tObs tbody td:nth-child(10){display:none}
-  #tObs .avot-in{display:flex}
+  #tObs col:nth-child(10),
+  #tObs thead th:nth-child(10),
+  #tObs tbody td:nth-child(10){display:none}
   #tObs .dias-in{display:block}
   #tObs tbody td[colspan]{display:table-cell}
 }
@@ -1566,7 +1565,52 @@ body.en-home .homeback{display:inline-flex;align-items:center;gap:7px}
   #tObs col:nth-child(8){width:104px!important}
   #tObs col:nth-child(11){width:74px!important}
 }
-#tObs{min-width:860px}
+#tObs{min-width:1020px}
+/* columna Aviso / OT */
+#tObs col:nth-child(5){width:104px!important}
+#tObs td.avot{font-family:var(--display);line-height:1.3;vertical-align:top}
+#tObs td.avot .avf{display:flex;flex-direction:column;gap:0;padding:3px 7px;border-radius:8px;white-space:nowrap;overflow:hidden}
+#tObs td.avot .avf+.avf{margin-top:5px}
+#tObs td.avot .avf small{display:block;min-width:0;margin:0;font-family:var(--display);font-size:10.5px;font-weight:700;letter-spacing:.02em;text-transform:none;color:#8f8388}
+#tObs td.avot .avf span{font-family:var(--mono);font-size:12.5px;font-weight:600;color:var(--tinta);overflow:hidden;text-overflow:ellipsis}
+#tObs td.avot .avf.si{background:#f4f5f7}
+#tObs td.avot .avf.no{background:#fff3f4}
+#tObs td.avot .avf.no span{font-family:var(--display);font-size:12px;font-weight:700;color:#c2101c}
+
+/* ================= dashboard: lo que hay que atender (pendientes de hoy) ================= */
+.atn{display:grid;grid-template-columns:minmax(250px,.9fr) 2.6fr;gap:22px;align-items:stretch}
+.atn-cob{display:flex;flex-direction:column;gap:16px;padding-right:22px;border-right:1px solid var(--borde)}
+.atn-cob .big{font-family:var(--cond);font-weight:800;font-size:46px;line-height:1;color:var(--tinta);font-variant-numeric:tabular-nums}
+.atn-cob .big small{font-size:15px;font-weight:600;color:var(--suave);margin-left:6px;font-family:var(--display)}
+.atn-cob .lbl{font-size:13px;font-weight:600;color:var(--suave);margin-bottom:6px}
+.atn-cob .cob{display:grid;grid-template-columns:72px 1fr auto;gap:8px;align-items:center;font-size:12.5px}
+.atn-cob .cob .t{height:9px;border-radius:5px;background:#F3EDEF;overflow:hidden}
+.atn-cob .cob .t span{display:block;height:100%;border-radius:5px}
+.atn-cob .cob b{font-family:var(--mono);font-weight:600;font-size:12.5px}
+.atn-cob .lect{margin:0;font-size:12.5px;line-height:1.45;color:var(--tinta);background:#fbf4f5;border-radius:10px;padding:10px 12px}
+.atn-cob .lect b{color:var(--rojo2)}
+.atn-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.atn-t{all:unset;box-sizing:border-box;display:flex;flex-direction:column;gap:3px;padding:12px 14px;border-radius:12px;border:1px solid var(--borde);
+  background:#fff;cursor:pointer;min-width:0;position:relative;transition:transform .15s ease,box-shadow .15s ease,border-color .15s ease}
+.atn-t:focus-visible{outline:2px solid var(--rojo);outline-offset:2px}
+.atn-t .n{font-family:var(--cond);font-weight:800;font-size:32px;line-height:1.05;font-variant-numeric:tabular-nums;color:var(--tinta)}
+.atn-t .n em{font-style:normal;font-family:var(--display);font-size:12px;font-weight:600;color:var(--suave);margin-left:5px}
+.atn-t .l{font-size:13px;font-weight:700;color:var(--tinta);line-height:1.25}
+.atn-t .h{font-size:11.5px;color:var(--suave);line-height:1.3}
+.atn-t.mal{background:#fff5f6;border-color:#f6cdd2}
+.atn-t.mal .n{color:var(--rojo2)}
+.atn-t.ojo .n{color:#b86b00}
+.atn-t.ok .n{color:var(--verde2)}
+.atn-t::after{content:"";position:absolute;top:12px;right:12px;width:7px;height:7px;border-radius:50%;background:transparent}
+.atn-t.mal::after{background:var(--rojo)}
+.atn-t:disabled,.atn-t[aria-disabled="true"]{cursor:default}
+@media (hover:hover){ .atn-t:not([aria-disabled="true"]):hover{transform:translateY(-2px);box-shadow:var(--sombra-s);border-color:#e3c9ce} }
+@media (max-width:1180px){ .atn{grid-template-columns:1fr} .atn-cob{padding-right:0;border-right:0;padding-bottom:16px;border-bottom:1px solid var(--borde)} }
+@media (max-width:760px){ .atn-grid{grid-template-columns:repeat(2,minmax(0,1fr))} .atn-t .n{font-size:28px} }
+/* aviso del filtro que viene del dashboard, en la base de datos */
+.fdash{display:inline-flex;align-items:center;gap:6px;margin-left:10px;padding:3px 6px 3px 11px;border-radius:999px;background:#fbedf0;color:#b0001e;font-size:12px;font-weight:700}
+.fdash button{all:unset;cursor:pointer;width:18px;height:18px;border-radius:50%;display:grid;place-items:center;font-size:13px;line-height:1}
+.fdash button:hover{background:rgba(176,0,30,.12)}
 </style>
 </head>
 <body>
@@ -1751,7 +1795,7 @@ body.en-home .homeback{display:inline-flex;align-items:center;gap:7px}
   <section id="tab-obs">
     <div class="sec-head">
       <h2>Bit&#xe1;cora de hallazgos</h2><div class="rule"></div>
-      <span class="hint" id="obsCount"></span>
+      <span class="hint" id="obsCount"></span><span id="fDashChip"></span>
     </div>
     <div class="filters">
       <div class="f"><label for="fBusca">Buscar</label><input id="fBusca" type="search" placeholder="Equipo, hallazgo, responsable, aviso" style="min-width:230px"></div>
@@ -2131,6 +2175,7 @@ const INTERVALO = 8000;   // cada cu\u00e1ntos milisegundos busca cambios de los
 
 let obs = [], prog = [], cfg = { lineas: LINEAS_DEF.slice() };
 let filtroLinea = null, tabActual = "obs", editandoId = null;
+let filtroDash = null;   // filtro especial que llega al tocar un recuadro del dashboard (sin responsable, sin fecha, etc.)
 
 /* ================= fechas ================= */
 const hoyISO = () => { const t=new Date(); return `${t.getFullYear()}-${String(t.getMonth()+1).padStart(2,"0")}-${String(t.getDate()).padStart(2,"0")}`; };
@@ -2590,8 +2635,10 @@ function filtradas(sinStatus){
       if(fa && (fa==="con") !== conDato(pn.aviso)) return false;
       if(ft && (ft==="con") !== conDato(pn.ot)) return false;
     }
+    if(filtroDash && !filtroDash.fn(o)) return false;
     if(!sinStatus){
       if(st==="__venc"){ if(!(abierta(o) && cumplimiento(o).vencida)) return false; }
+      else if(st==="__pend"){ if(!abierta(o)) return false; }
       else if(st==="__vig"){ if(o.status==="Cancelada") return false; }
       else if(st && o.status!==st) return false;
     }
@@ -2602,10 +2649,18 @@ function filtradas(sinStatus){
     return true;
   }).sort((a,b) => (b.fecha||"").localeCompare(a.fecha||"") || (b.folio||"").localeCompare(a.folio||""));
 }
+/* columna Aviso / OT de la bit\u00e1cora: el n\u00famero o, si falta, la marca "Sin ..." */
+function celdaAvOt(nom, v){
+  const ok = conDato(v), falta = nom==="OT" ? "Sin OT" : "Sin aviso";
+  return `<div class="avf ${ok ? "si" : "no"}" title="${ok ? nom + " " + esc(v) : falta + (v ? " (" + esc(v) + ")" : "")}"><small>${nom}</small><span>${ok ? esc(v) : falta}</span></div>`;
+}
 function pintaObs(){
   pintaStChips();
   const rows = filtradas(), tb = document.querySelector("#tObs tbody");
   document.getElementById("obsCount").textContent = `${rows.length} de ${obs.length} registros`;
+  const fdc = document.getElementById("fDashChip");
+  fdc.innerHTML = filtroDash ? `<span class="fdash">${esc(filtroDash.txt)}<button type="button" title="Quitar este filtro" aria-label="Quitar filtro ${esc(filtroDash.txt)}">×</button></span>` : "";
+  if(filtroDash) fdc.querySelector("button").onclick = () => { filtroDash = null; pintaObs(); };
   if(!rows.length){
     tb.innerHTML = `<tr><td colspan="11"><div class="empty">
       <p>${obs.length ? "Ning\u00fan registro coincide con los filtros." : "Todav\u00eda no hay observaciones. Usa \u00ab+ Captura r\u00e1pida\u00bb arriba para agregar la primera."}</p></div></td></tr>`;
@@ -2623,10 +2678,8 @@ function pintaObs(){
         <div class="clamp2 h">${esc(o.observacion)}</div>
         ${o.accion?`<div class="clamp2 acc">${esc(o.accion)}</div>`:""}
         ${refTxt ? `<div class="ref">${esc(refTxt)}</div>` : ""}
-        ${pn.aviso || pn.ot ? `<div class="avot-in">${pn.aviso ? `<span><small>Aviso</small>${esc(pn.aviso)}</span>` : ""}${pn.ot ? `<span><small>OT</small>${esc(pn.ot)}</span>` : ""}</div>` : `<div class="avot-in"><span class="falta-av">Sin aviso ni OT</span></div>`}</td>
-      <td class="avot">${pn.aviso || pn.ot
-          ? `${pn.aviso ? `<div><small>Aviso</small>${esc(pn.aviso)}</div>` : ""}${pn.ot ? `<div><small>OT</small>${esc(pn.ot)}</div>` : ""}`
-          : `<span class="falta-av">\u2014</span>`}</td>
+      </td>
+      <td class="avot">${celdaAvOt("Aviso", pn.aviso)}${celdaAvOt("OT", pn.ot)}</td>
       <td><span class="c-${(o.criticidad||"baja").toLowerCase()}">${esc(o.criticidad||"\u2014")}</span>${pn.falla.length ? `<div class="fallatag">${pn.falla.map(f=>FALLA_CORTA[f]).join("/")}</div>` : ""}</td>
       <td><div class="clamp2">${o.responsable?esc(o.responsable):(abierta(o)?'<span class="falta">Sin asignar</span>':"\u2014")}</div></td>
       <td><div class="mono" style="font-size:12px">${fmt(o.compromiso)}</div><div><span class="pill ${c.cls}">${c.txt}</span></div></td>
@@ -2653,7 +2706,8 @@ function pintaStChips(){
   const base = filtradas(true), sel = document.getElementById("fStatus").value;
   const n = s => base.filter(o=>o.status===s).length;
   const v = base.filter(o=>abierta(o) && cumplimiento(o).vencida).length;
-  const items = [sel==="__vig" ? ["__vig","Todas",base.filter(o=>o.status!=="Cancelada").length] : ["","Todas",base.length],["Abierta","Abiertas",n("Abierta")],["En proceso","En proceso",n("En proceso")],["Detenido","Detenidas",n("Detenido")],
+  const items = [sel==="__vig" ? ["__vig","Todas",base.filter(o=>o.status!=="Cancelada").length] : ["","Todas",base.length],
+    ...(sel==="__pend" ? [["__pend","Pendientes",base.filter(abierta).length]] : []),["Abierta","Abiertas",n("Abierta")],["En proceso","En proceso",n("En proceso")],["Detenido","Detenidas",n("Detenido")],
     ["__venc","Vencidas",v],["Cerrada","Cerradas",n("Cerrada")]];
   if(n("Cancelada")) items.push(["Cancelada","Canceladas",n("Cancelada")]);
   const cont = document.getElementById("stChips");
@@ -3989,7 +4043,58 @@ function verEnBase(aviso, ot){
   document.getElementById("fAviso").value = aviso;
   document.getElementById("fOT").value = ot;
   document.getElementById("fStatus").value = "__vig";
+  filtroDash = null;
   if(desde){ document.getElementById("masFiltros").hidden = false; document.getElementById("btnMas").textContent = "Menos filtros"; }
+  cambiaTab("obs"); window.scrollTo({top:0});
+}
+/* ---- lo que hay que atender: pendientes de hoy, con o sin aviso/OT y lo que les falta ---- */
+const tieneAv = o => conDato(parseNota(o.nota).aviso), tieneOT = o => conDato(parseNota(o.nota).ot);
+const ATN = {
+  sinAv:   {l:"Sin aviso",                 h:"Falta crearlo en SAP (IW21)",        cls:"mal", fn:o => !tieneAv(o),                     f:{av:"sin"}},
+  avSinOt: {l:"Con aviso, sin OT",         h:"El aviso espera su orden de trabajo", cls:"ojo", fn:o => tieneAv(o) && !tieneOT(o),      f:{av:"con", ot:"sin"}},
+  nada:    {l:"Sin aviso ni OT",           h:"No tienen ningún registro en SAP",   cls:"mal", fn:o => !tieneAv(o) && !tieneOT(o),     f:{av:"sin", ot:"sin"}},
+  altaSin: {l:"Alta criticidad sin aviso", h:"Son los primeros a atender",          cls:"mal", fn:o => o.criticidad==="Alta" && !tieneAv(o), f:{av:"sin", cr:"Alta"}},
+  venc:    {l:"Vencidas",                  h:"Ya pasó su fecha compromiso",         cls:"mal", fn:o => cumplimiento(o).vencida,         f:{st:"__venc"}},
+  sinResp: {l:"Sin responsable",           h:"Nadie asignado para cerrarlas",        cls:"mal", fn:o => !(o.responsable||"").trim(),     f:{ex:"Sin responsable"}},
+  sinComp: {l:"Sin fecha compromiso",      h:"No se puede saber si van a tiempo",    cls:"ojo", fn:o => !o.compromiso,                   f:{ex:"Sin fecha compromiso"}},
+  viejas:  {l:"Más de 30 días abiertas",  h:"Hallazgos que se están quedando",     cls:"ojo", fn:o => (diasAbiertos(o) ?? 0) > 30,     f:{ex:"Más de 30 días abiertas"}}
+};
+function tarjetaAtencion(pend){
+  const n = pend.length, cuenta = k => pend.filter(ATN[k].fn).length;
+  const v = {}; Object.keys(ATN).forEach(k => v[k] = cuenta(k));
+  const ca = pend.filter(tieneAv).length, co = pend.filter(tieneOT).length, cb = pend.filter(o => tieneAv(o) && tieneOT(o)).length;
+  const pct = x => n ? Math.round(x/n*100) : 0;
+  const barra = (txt, x, col) => `<div class="cob" title="${x} de ${n} pendientes"><span>${txt}</span><div class="t"><span style="width:${n ? (x/n*100).toFixed(2) : 0}%;background:${col}"></span></div><b>${x}/${n}</b></div>`;
+  const s = (x, uno, varios) => x===1 ? uno : varios;
+  const frases = [];
+  if(v.altaSin) frases.push(`<b>${v.altaSin}</b> de criticidad alta ${s(v.altaSin,"sigue","siguen")} sin aviso.`);
+  if(v.sinAv)   frases.push(`<b>${v.sinAv}</b> ${s(v.sinAv,"pendiente no tiene","pendientes no tienen")} aviso en SAP.`);
+  if(v.avSinOt) frases.push(`<b>${v.avSinOt}</b> ${s(v.avSinOt,"aviso espera","avisos esperan")} su OT.`);
+  if(v.venc)    frases.push(`<b>${v.venc}</b> ya ${s(v.venc,"pasó","pasaron")} su fecha compromiso.`);
+  if(v.sinResp) frases.push(`<b>${v.sinResp}</b> ${s(v.sinResp,"no tiene","no tienen")} responsable.`);
+  const lect = !n ? "No hay hallazgos pendientes. Todo está cerrado."
+             : frases.length ? frases.slice(0, 3).join(" ")
+             : "Todos los pendientes tienen aviso, OT y responsable, y van a tiempo.";
+  const izq = `<div class="atn-cob">
+      <div><div class="lbl">Pendientes hoy${filtroLinea ? " en " + esc(filtroLinea) : ""}</div><div class="big">${n}<small>${n ? pct(ca) + "% con aviso" : ""}</small></div></div>
+      <div style="display:flex;flex-direction:column;gap:8px">${barra("Con aviso", ca, "var(--carbon)")}${barra("Con OT", co, "var(--carbon)")}${barra("Con ambos", cb, "#1F9D55")}</div>
+      <p class="lect">${lect}</p></div>`;
+  const tiles = Object.keys(ATN).map(k => { const a = ATN[k], x = v[k], cls = x ? a.cls : "ok";
+    return `<button type="button" class="atn-t ${cls}" data-atn="${k}" ${x ? `title="Ver estos ${x} en la base de datos"` : `aria-disabled="true"`}>
+      <span class="n">${x}${x && n ? `<em>${pct(x)}%</em>` : ""}</span><span class="l">${a.l}</span><span class="h">${x ? a.h : "Nada pendiente aquí"}</span></button>`; }).join("");
+  return dCard(12, "Lo que hay que atender", `<div class="atn">${izq}<div class="atn-grid">${tiles}</div></div>
+    <p class="dayuda">Cuenta los hallazgos que siguen abiertos hoy, sin importar el periodo elegido. Toca un recuadro para ver la lista.</p>`, "pendientes de hoy");
+}
+/* abre la base de datos con los pendientes del recuadro que se tocó */
+function irAtencion(k){
+  const a = ATN[k]; if(!a) return;
+  ["fBusca","fFrec","fCrit","fFalla","fOrigen","fDesde","fHasta","fAviso","fOT"].forEach(id => document.getElementById(id).value = "");
+  document.getElementById("fAviso").value = a.f.av || "";
+  document.getElementById("fOT").value = a.f.ot || "";
+  document.getElementById("fCrit").value = a.f.cr || "";
+  document.getElementById("fStatus").value = a.f.st || "__pend";
+  filtroDash = a.f.ex ? {txt:a.f.ex, fn:a.fn} : null;
+  if(a.f.cr){ document.getElementById("masFiltros").hidden = false; document.getElementById("btnMas").textContent = "Menos filtros"; }
   cambiaTab("obs"); window.scrollTo({top:0});
 }
 function pintaDash(){
@@ -4001,6 +4106,10 @@ function pintaDash(){
   document.getElementById("dNota").textContent =
     `${AREA.nombre}${filtroLinea ? " \u00b7 l\u00ednea " + filtroLinea : " \u00b7 todas las l\u00edneas"} \u00b7 ${L.length} hallazgos detectados en el periodo \u00b7 ${pend.length} pendientes hoy`;
   const g = [];
+
+  /* lo importante primero: pendientes de hoy y su aviso/OT */
+  g.push(tarjetaAtencion(pend));
+  g.push(...tarjetasAvOt(L));
 
   /* 1. estado */
   const cer = L.filter(o=>o.status==="Cerrada").length;
@@ -4021,8 +4130,6 @@ function pintaDash(){
     <div class="dkey"><span><i style="background:#E1121F"></i>Detectados</span><span><i style="background:#1F9D55"></i>Cerrados</span></div>`;
   g.push(dCard(8, "Detectados vs cerrados por mes", cols, `\u00faltimos ${nm} meses`));
 
-  /* aviso y OT */
-  g.push(...tarjetasAvOt(L));
 
   /* 3. por l\u00ednea */
   const lineas = filtroLinea ? [filtroLinea] : cfg.lineas.slice();
@@ -4379,6 +4486,8 @@ function enlaza(){
   document.getElementById("btnAddPer").onclick = () => agregaPer("nuevaPer");
   document.getElementById("dPer").onchange = pintaDash;
   document.getElementById("dGrid").addEventListener("click", e => {
+    const t0 = e.target.closest("[data-atn]");
+    if(t0){ if(t0.getAttribute("aria-disabled")!=="true") irAtencion(t0.dataset.atn); return; }
     const b = e.target.closest("[data-drill]"); if(!b) return;
     const [a, t] = b.dataset.drill.split("|");
     verEnBase(a, t);
@@ -4455,7 +4564,7 @@ function enlaza(){
   });
   document.getElementById("btnLimpia").onclick = () => {
     ["fBusca","fFrec","fStatus","fCrit","fDesde","fHasta","fOrigen","fAviso","fOT"].forEach(id=>document.getElementById(id).value="");
-    filtroLinea = null; render();
+    filtroLinea = null; filtroDash = null; render();
   };
   document.getElementById("btnNueva").onclick = () => abreModal();
   document.getElementById("btnCsv").onclick = exportaCsv;
@@ -4542,7 +4651,8 @@ async function entraArea(tab){
   opciones(document.getElementById("fFrec"), FRECUENCIAS, "", "Todas");
   document.getElementById("fStatus").innerHTML =
     `<option value="">Todos</option>` + STATUS.map(s=>`<option>${s}</option>`).join("") +
-    `<option value="__venc">Solo vencidas</option><option value="__vig">Sin canceladas</option>`;
+    `<option value="__venc">Solo vencidas</option><option value="__pend">Solo pendientes</option><option value="__vig">Sin canceladas</option>`;
+  filtroDash = null;
   document.getElementById("fStatus").value = "";
   ["fAviso","fOT","fFalla","fOrigen","fDesde","fHasta"].forEach(id => document.getElementById(id).value = "");
   opciones(document.getElementById("fCrit"), CRITICIDAD, "", "Todas");
